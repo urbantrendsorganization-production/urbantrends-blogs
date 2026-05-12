@@ -174,7 +174,6 @@ export default function RootLayout({
           rel="preload"
           as="image"
           href="https://images.unsplash.com/photo-1563305096-9af2877f57f9?w=1920&q=80&auto=format&fit=crop"
-          // @ts-expect-error: fetchPriority is the correct React prop name
           fetchPriority="high"
         />
         <Script
