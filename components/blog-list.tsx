@@ -1,8 +1,8 @@
-import { BlogPost } from "@/lib/blog";
+import { type ApiPost } from "@/lib/blog";
 import { BlogCard } from "./blog-card";
 
 interface BlogListProps {
-  posts: BlogPost[];
+  posts: ApiPost[];
 }
 
 export function BlogList({ posts }: BlogListProps) {

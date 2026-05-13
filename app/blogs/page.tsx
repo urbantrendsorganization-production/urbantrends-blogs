@@ -2,7 +2,7 @@ import { getPosts } from "@/lib/api";
 import { BlogList } from "@/components/blog-list";
 
 export default async function BlogsPage() {
-  const posts = await getPosts();
+  const posts = await getPosts(null);
 
   return (
     <div className="container mx-auto px-4 py-12 md:px-8 lg:py-20">

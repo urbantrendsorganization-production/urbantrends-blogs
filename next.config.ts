@@ -18,6 +18,16 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'blog-api.urbantrends.dev',
+        pathname: '/media/**',
+      },
+      {
+        protocol: 'http',
+        hostname: 'blog-api.urbantrends.dev',
+        pathname: '/media/**',
+      },
     ],
   },
 };

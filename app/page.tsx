@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { getPosts } from "@/lib/api";
 import { BlogList } from "@/components/blog-list";
+import { NewsletterForm } from "@/components/newsletter-form";
 
 export default async function Home() {
-  const allPosts = await getPosts();
-  const latestPosts = allPosts.slice(0, 3);
+  const latestPosts = await getPosts(null).then((p) => p.slice(0, 3)).catch(() => []);
 
   return (
     <div className="flex flex-col min-h-screen bg-white dark:bg-zinc-950">
@@ -24,7 +24,7 @@ export default async function Home() {
           {/* High-Contrast Overlay */}
           <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent dark:from-zinc-950 dark:via-zinc-950/80 dark:to-transparent" />
         </div>
-        
+
         <main className="relative z-20 flex w-full max-w-7xl flex-col items-center lg:flex-row lg:justify-between gap-12">
           <div className="flex flex-col items-center gap-8 text-center lg:items-start lg:text-left lg:w-3/5">
             <div className="flex items-center gap-3">
@@ -33,7 +33,7 @@ export default async function Home() {
                 Volume 01: Modernity
               </span>
             </div>
-            
+
             <h1 className="text-6xl font-black font-audiowide leading-[0.9] tracking-tighter text-black dark:text-zinc-50 sm:text-7xl lg:text-9xl uppercase">
               Urban <br />
               <span className="text-zinc-400 dark:text-zinc-600">Trends</span>
@@ -55,7 +55,7 @@ export default async function Home() {
 
           {/* Abstract Structural Detail - Fixed Image Source and Container */}
           <div className="relative hidden lg:block lg:w-1/3 h-[600px] shadow-[-20px_20px_0px_0px_rgba(0,85,255,1)] bg-zinc-200 dark:bg-zinc-800">
-             <Image 
+             <Image
                 src="https://images.unsplash.com/photo-1470723710355-95304d8aece4?auto=format&fit=crop&q=80&w=1200"
                 alt="Modern structural architecture"
                 fill
@@ -95,16 +95,7 @@ export default async function Home() {
           <p className="text-zinc-600 dark:text-zinc-400 mb-10 text-lg max-w-lg mx-auto">
             Get deep-dives into urban planning and smart-city tech sent to your terminal weekly.
           </p>
-          <form className="flex flex-col sm:flex-row gap-0 max-w-lg mx-auto border-2 border-black dark:border-white shadow-[8px_8px_0px_0px_rgba(0,85,255,1)]">
-            <input 
-              type="email" 
-              placeholder="EMAIL@ADDRESS.COM" 
-              className="px-6 py-4 bg-transparent text-black dark:text-white focus:outline-none flex-1 font-bold tracking-widest uppercase text-sm"
-            />
-            <button className="px-10 py-4 bg-black text-white dark:bg-white dark:text-black font-black uppercase tracking-widest hover:bg-[#0055ff] dark:hover:bg-[#0055ff] dark:hover:text-white transition-colors">
-              Join
-            </button>
-          </form>
+          <NewsletterForm />
         </div>
       </section>
     </div>
